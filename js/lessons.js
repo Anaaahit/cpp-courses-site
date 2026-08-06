@@ -813,6 +813,44 @@ export const LESSONS = [
             ],
             hints: ['void swapRef(int& a, int& b) { int temp = a; a = b; b = temp; }', 'Notice: no * or & in the body — references are used like normal variables.', 'swapRef(a, b); — no & needed at the call site either.']
         }
+    ],
+    quiz: [
+        {
+            q: 'Given int x = 42; what does &x give you?',
+            options: [
+                'The value of x',
+                'The size of x in bytes',
+                'The memory address of x'
+            ],
+            answer: 2
+        },
+        {
+            q: 'What does *ptr do when ptr is a pointer?',
+            options: [
+                'Gets the value stored at the address ptr holds (dereference)',
+                'Gets the address of ptr itself',
+                'Multiplies ptr by 2'
+            ],
+            answer: 0
+        },
+        {
+            q: 'Which statement about references is true?',
+            options: [
+                'A reference can be null and can be reassigned',
+                'A reference is an alias for another variable and can never be reassigned',
+                'A reference needs * to be dereferenced'
+            ],
+            answer: 1
+        },
+        {
+            q: 'What happens to the original argument with void addOne(int& x) { x++; }?',
+            options: [
+                'A copy is made and the original is unchanged',
+                'The original is modified because it is passed by reference',
+                'It only works with pointer arguments'
+            ],
+            answer: 1
+        }
     ]
 },
 
