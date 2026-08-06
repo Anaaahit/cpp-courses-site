@@ -28,6 +28,19 @@ function setTaskProgress(id, u) {
     d.tasks[id] = { ...getTaskProgress(id), ...u };
     saveProgress(d);
 }
+function getQuizProgress(lessonId) {
+    return loadProgress().quizzes?.[lessonId] || { completed: false, attempts: 0 };
+}
+function setQuizProgress(lessonId, u) {
+    const d = loadProgress();
+    if (!d.quizzes) d.quizzes = {};
+    d.quizzes[lessonId] = { ...getQuizProgress(lessonId), ...u };
+    saveProgress(d);
+}
+function isLessonCheckpointDone(lesson) {
+    if (!lesson.quiz || lesson.quiz.length === 0) return true;
+    return getQuizProgress(lesson.id).completed;
+}
 function getStreak() { return loadProgress().streak || 0; }
 function setStreak(v) {
     const d = loadProgress(); d.streak = v; saveProgress(d);
@@ -94,7 +107,7 @@ function renderSidebar() {
         var total = lesson.tasks.length;
         var allDone = done === total;
         var someDone = done > 0;
-        var prevDone = idx === 0 || LESSONS[idx - 1].tasks.every(function (t) { return getTaskProgress(t.id).completed; });
+        var prevDone = idx === 0 || (LESSONS[idx - 1].tasks.every(function (t) { return getTaskProgress(t.id).completed; }) && isLessonCheckpointDone(LESSONS[idx - 1]));
         var locked = !prevDone;
         var sc = '', sv = '';
         if (allDone) { sc = 'completed'; sv = '&#10003;'; }
@@ -133,6 +146,7 @@ function loadLesson(id) {
     });
     document.getElementById('lesson-text').innerHTML = html;
     renderTasks(lesson);
+    renderQuiz(lesson);
     document.getElementById('lesson-scroll').scrollTop = 0;
 }
 
@@ -184,6 +198,87 @@ async function renderTasks(lesson) {
                 } catch (e) { makeFallback(target, savedCode, task.id); }
             } else { makeFallback(target, savedCode, task.id); }
         })(lesson.tasks[i]);
+    }
+}
+
+function renderQuiz(lesson) {
+    var el = document.getElementById('quiz-section');
+    if (!lesson.quiz || lesson.quiz.length === 0) {
+        el.innerHTML = '';
+        return;
+    }
+    var quiz = lesson.quiz;
+    var allTasksDone = lesson.tasks.every(function (t) { return getTaskProgress(t.id).completed; });
+    var prog = getQuizProgress(lesson.id);
+    var html = '<div class="quiz-card">' +
+        '<div class="quiz-heading">' +
+        '<span class="quiz-icon">Q</span>' +
+        '<div><h3>Checkpoint Quiz</h3><span class="quiz-subtitle">Lesson ' + lesson.id + '</span></div>' +
+        '</div>';
+
+    if (prog.completed) {
+        html += '<div class="quiz-banner pass-banner">&#10003; Checkpoint passed in ' + Math.max(1, prog.attempts) + ' attempt' + (prog.attempts > 1 ? 's' : '') + '. The next lesson is unlocked.</div>';
+        el.innerHTML = html + '</div>';
+        return;
+    }
+
+    if (!allTasksDone) {
+        html += '<div class="quiz-banner locked-banner">&#128274; Complete all ' + lesson.tasks.length + ' tasks in this lesson to unlock the checkpoint quiz.</div>';
+        el.innerHTML = html + '</div>';
+        return;
+    }
+
+    html += '<p class="quiz-intro">Answer all questions to pass this checkpoint. You can retry as many times as you like.</p>';
+    quiz.forEach(function (q, i) {
+        html += '<div class="quiz-question">' +
+            '<p class="quiz-q">' + (i + 1) + '. ' + esc(q.q) + '</p>' +
+            '<div class="quiz-options">';
+        q.options.forEach(function (o, j) {
+            html += '<label class="quiz-option" data-quiz-opt="' + i + '">' +
+                '<input type="radio" name="quiz-' + i + '" value="' + j + '">' +
+                '<span class="quiz-option-letter">' + String.fromCharCode(65 + j) + '.</span>' +
+                '<span class="quiz-option-text">' + esc(o) + '</span></label>';
+        });
+        html += '</div></div>';
+    });
+    html += '<div class="quiz-actions"><button class="run-btn" data-quiz-submit>Check answers</button></div>' +
+        '<div class="quiz-result" id="quiz-result"></div>' +
+        '</div>';
+    el.innerHTML = html;
+}
+
+function submitQuiz(lessonId) {
+    var lesson = state.currentLesson;
+    if (!lesson || !lesson.quiz) return;
+    var quiz = lesson.quiz;
+    var correct = 0;
+    var unanswered = false;
+    quiz.forEach(function (q, i) {
+        var checked = document.querySelector('input[name="quiz-' + i + '"]:checked');
+        document.querySelectorAll('[data-quiz-opt="' + i + '"]').forEach(function (o, j) {
+            o.classList.remove('correct', 'incorrect');
+            if (j === q.answer) o.classList.add('correct');
+            if (checked && parseInt(checked.value) === j && j !== q.answer) o.classList.add('incorrect');
+        });
+        if (checked) {
+            if (parseInt(checked.value) === q.answer) correct++;
+        } else {
+            unanswered = true;
+        }
+    });
+    var result = document.getElementById('quiz-result');
+    var prog = getQuizProgress(lessonId);
+    if (correct === quiz.length && !unanswered) {
+        setQuizProgress(lessonId, { completed: true, attempts: prog.attempts + 1 });
+        renderQuiz(lesson);
+        renderSidebar();
+        if (unlockAchievement('quiz-first')) showToast('quiz-first');
+    } else {
+        setQuizProgress(lessonId, { attempts: prog.attempts + 1 });
+        result.className = 'quiz-result fail';
+        result.innerHTML = unanswered
+            ? 'Answer every question, then check again.'
+            : correct + ' of ' + quiz.length + ' correct. Review the highlighted answers and try again.';
     }
 }
 
@@ -341,6 +436,7 @@ function onDone(tid, attempts) {
     }
     if (LESSONS.every(function (l) { return l.tasks.every(function (t) { return getTaskProgress(t.id).completed; }); }) && unlockAchievement('all-lessons')) showToast('all-lessons');
     renderSidebar();
+    renderQuiz(state.currentLesson);
 }
 
 function updateProgress() {
@@ -510,6 +606,11 @@ function setupEvents() {
         if (rb) { runTask(rb.dataset.run); return; }
         var hb = e.target.closest('[data-hint]');
         if (hb) { showHint(hb.dataset.hint); return; }
+    });
+
+    document.getElementById('quiz-section').addEventListener('click', function (e) {
+        var sb = e.target.closest('[data-quiz-submit]');
+        if (sb) submitQuiz(state.currentLesson.id);
     });
 
     document.addEventListener('keydown', function (e) {

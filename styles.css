@@ -880,6 +880,170 @@ a:hover { text-decoration: underline; }
 }
 
 /* ============================================
+   Checkpoint Quiz
+   ============================================ */
+#quiz-section {
+    max-width: 820px;
+    padding: 0 40px 60px;
+}
+
+.quiz-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-dark);
+    overflow: hidden;
+}
+
+.quiz-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.quiz-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--green-dark);
+    color: var(--green-bright);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.quiz-heading h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-bright);
+}
+
+.quiz-subtitle {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.quiz-banner {
+    padding: 14px 18px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.quiz-banner.locked-banner {
+    background: var(--bg-panel);
+    color: var(--text-secondary);
+}
+.quiz-banner.pass-banner {
+    background: var(--success-bg);
+    color: var(--success);
+    font-weight: 600;
+}
+
+.quiz-intro {
+    padding: 16px 18px 4px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.quiz-question {
+    padding: 18px;
+}
+.quiz-question + .quiz-question {
+    border-top: 1px solid var(--border-subtle);
+}
+
+.quiz-q {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-bright);
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-panel);
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    user-select: none;
+}
+.quiz-option:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+.quiz-option:has(input:checked) {
+    border-color: var(--green-dim);
+    background: var(--bg-active);
+    color: var(--text-bright);
+}
+.quiz-option input {
+    accent-color: var(--green-mid);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.quiz-option.correct {
+    border-color: var(--green-mid);
+    background: var(--success-bg);
+    color: var(--success);
+}
+.quiz-option.incorrect {
+    border-color: var(--error);
+    background: var(--error-bg);
+    color: var(--error);
+}
+.quiz-option-letter {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+.quiz-option.correct .quiz-option-letter,
+.quiz-option.incorrect .quiz-option-letter {
+    color: inherit;
+}
+
+.quiz-actions {
+    padding: 4px 18px 18px;
+}
+.quiz-result {
+    display: none;
+    margin: 0 18px 18px;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    border-radius: var(--radius-sm);
+}
+.quiz-result.fail {
+    display: block;
+    background: var(--error-bg);
+    color: var(--error);
+    border: 1px solid var(--error);
+}
+
+/* ============================================
    Fullscreen Task Window
    ============================================ */
 .task-window.fullscreen {
@@ -1132,7 +1296,7 @@ a:hover { text-decoration: underline; }
         transform: translateX(0);
     }
     #sidebar.collapsed { transform: translateX(calc(-1 * var(--sidebar-collapsed))); }
-    #lesson-header, #lesson-text, #tasks-section { padding-left: 20px; padding-right: 20px; }
+    #lesson-header, #lesson-text, #tasks-section, #quiz-section { padding-left: 20px; padding-right: 20px; }
 }
 
 /* ============================================

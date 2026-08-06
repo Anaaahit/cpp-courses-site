@@ -1,5 +1,6 @@
 export const ACHIEVEMENTS = [
     { id: 'first-steps', name: 'First Steps', desc: 'Complete your very first task', icon: 'star' },
+    { id: 'quiz-first', name: 'Checkpoint Passed', desc: 'Pass your first checkpoint quiz', icon: 'check' },
     { id: 'streak-3', name: 'On Fire', desc: 'Complete 3 tasks in a row without failing', icon: 'fire' },
     { id: 'streak-5', name: 'Unstoppable', desc: 'Complete 5 tasks in a row without failing', icon: 'fire' },
     { id: 'streak-10', name: 'Flawless', desc: 'Complete 10 tasks in a row without failing', icon: 'fire' },
@@ -129,6 +130,44 @@ export const LESSONS = [
                 { pattern: 'daysInWeek\\s*=\\s*8', message: 'Uncomment the reassignment line.' }
             ],
             hints: ['const int daysInWeek = 7;', 'cout << daysInWeek << endl;', 'Remove the // from daysInWeek = 8;']
+        }
+    ],
+    quiz: [
+        {
+            q: 'What does the C++ compiler do?',
+            options: [
+                'Automatically manages memory and garbage collection',
+                'Translates your .cpp source code into machine code before the program runs',
+                'Runs your program line by line at runtime'
+            ],
+            answer: 1
+        },
+        {
+            q: 'Which line correctly declares a constant integer?',
+            options: [
+                'const int daysInWeek = 7;',
+                'let daysInWeek = 7;',
+                'const daysInWeek = 7;'
+            ],
+            answer: 0
+        },
+        {
+            q: 'When reading input, what is the difference between std::cin >> name and std::getline(std::cin, name)?',
+            options: [
+                'cin >> reads one word (stops at whitespace), while getline reads the whole line',
+                'They are completely identical',
+                'getline only works with numbers, cin only with strings'
+            ],
+            answer: 0
+        },
+        {
+            q: 'What does std::endl do in a std::cout statement?',
+            options: [
+                'Clears the console screen',
+                'Ends the current line and flushes the output buffer',
+                'Declares the end of the main() function'
+            ],
+            answer: 1
         }
     ]
 },
