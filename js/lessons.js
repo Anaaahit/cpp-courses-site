@@ -244,6 +244,44 @@ export const LESSONS = [
             ],
             hints: ['static_cast<double>(a) / b', 'You only need to cast ONE operand.', 'The cast forces double division instead of int division.']
         }
+    ],
+    quiz: [
+        {
+            q: 'What is the result of 7 / 2 when both values are integers?',
+            options: [
+                '3 — integer division discards the decimal part',
+                '3.5',
+                '3.0'
+            ],
+            answer: 0
+        },
+        {
+            q: 'After running int x = 5; int y = x++; what are the values of x and y?',
+            options: [
+                'x = 6, y = 6',
+                'x = 6, y = 5 — y gets the value before the increment',
+                'x = 5, y = 5'
+            ],
+            answer: 1
+        },
+        {
+            q: 'Which line correctly converts a to double before dividing a / b?',
+            options: [
+                'double result = a / b;',
+                'double result = static_cast(a) / b;',
+                'double result = static_cast<double>(a) / b;'
+            ],
+            answer: 2
+        },
+        {
+            q: 'What does 7 % 2 evaluate to?',
+            options: [
+                '1 — the remainder after dividing 7 by 2',
+                '3 — the quotient',
+                '3.5'
+            ],
+            answer: 0
+        }
     ]
 },
 
