@@ -360,6 +360,44 @@ export const LESSONS = [
             ],
             hints: ['switch (day) {', 'case 1: cout << "Monday"; break;', 'Don\'t forget break; after each case!', 'default: cout << "Invalid"; break;']
         }
+    ],
+    quiz: [
+        {
+            q: 'What does break; do inside a switch statement?',
+            options: [
+                'Ends the entire program',
+                'Restarts the switch from the top',
+                'Exits the switch so execution does not fall through to the next case'
+            ],
+            answer: 2
+        },
+        {
+            q: 'Which types can a switch statement work with?',
+            options: [
+                'Strings and doubles',
+                'Integers, chars, and enums — but not strings or doubles',
+                'Any type at all'
+            ],
+            answer: 1
+        },
+        {
+            q: 'What is std::string label = (age >= 18) ? "adult" : "minor"; an example of?',
+            options: [
+                'A switch statement',
+                'A ternary operator — a shorthand for an if/else that picks a value',
+                'A logical operator'
+            ],
+            answer: 1
+        },
+        {
+            q: 'How does an if / else if chain decide which branch runs?',
+            options: [
+                'Conditions are checked top to bottom and the first match wins',
+                'The last matching condition always wins',
+                'It runs every matching branch'
+            ],
+            answer: 0
+        }
     ]
 },
 
