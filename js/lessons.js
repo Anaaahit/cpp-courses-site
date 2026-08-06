@@ -699,6 +699,44 @@ export const LESSONS = [
             ],
             hints: ['bool inWord = false; int count = 0;', 'for each char:', 'if it\'s a space, inWord = false;', 'if it\'s not a space AND !inWord, then count++ and inWord = true;']
         }
+    ],
+    quiz: [
+        {
+            q: 'What is the first index of an array in C++?',
+            options: [
+                '0',
+                '1',
+                'The size of the array'
+            ],
+            answer: 0
+        },
+        {
+            q: 'Given int scores[5] = {90, 85, 70, 95, 80}; what does accessing scores[5] do?',
+            options: [
+                'Accesses the sixth element',
+                'It is out of bounds (valid indices are 0-4) and causes undefined behavior',
+                'It returns 0'
+            ],
+            answer: 1
+        },
+        {
+            q: 'What does "Hello".find("xyz") return when the text is not present?',
+            options: [
+                '0',
+                'The length of the string',
+                'std::string::npos — a special value meaning "not found"'
+            ],
+            answer: 2
+        },
+        {
+            q: 'What does std::toupper(\'a\') do?',
+            options: [
+                'Modifies the variable in place',
+                'Returns \'A\' but does not modify the original character',
+                'Throws an error unless <cctype> is included'
+            ],
+            answer: 1
+        }
     ]
 },
 
