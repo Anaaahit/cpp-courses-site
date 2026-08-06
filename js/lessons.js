@@ -1044,6 +1044,44 @@ export const LESSONS = [
             ],
             hints: ['sort(v.begin(), v.end());', 'auto it = find(v.begin(), v.end(), target);', 'if (it != v.end()) cout << "Found at index " << (it - v.begin());', 'else cout << "Not found";']
         }
+    ],
+    quiz: [
+        {
+            q: 'Compared to a fixed array, what is std::vector?',
+            options: [
+                'A fixed-size array with extra syntax',
+                'A dynamic array that grows and shrinks as needed',
+                'A pointer to the first element'
+            ],
+            answer: 1
+        },
+        {
+            q: 'Which vector operation adds an element to the end?',
+            options: [
+                'pop_back()',
+                'clear()',
+                'push_back() — appends an element to the end'
+            ],
+            answer: 2
+        },
+        {
+            q: 'How does v.at(i) differ from v[i]?',
+            options: [
+                'They are identical',
+                'at() performs bounds checking and throws an exception if the index is out of range',
+                'at() is faster than v[i]'
+            ],
+            answer: 1
+        },
+        {
+            q: 'What does std::sort(v.begin(), v.end()) do?',
+            options: [
+                'Sorts the elements in ascending order',
+                'Reverses the vector',
+                'Removes all duplicates'
+            ],
+            answer: 0
+        }
     ]
 },
 
@@ -1123,6 +1161,44 @@ export const LESSONS = [
                 { pattern: 'std::cout\\s*<<.*[Aa]verage', message: 'Calculate and display class average.' }
             ],
             hints: ['Start with: vector<Student> students; int choice;', 'Wrap everything in while(true) { show menu; cin >> choice; switch(choice) {...} }', 'For save: ofstream out("students.txt"); for(auto& s : students) out << s.name << " " << s.grade << endl;', 'For load: ifstream in("students.txt"); Student s; while(in >> s.name >> s.grade) students.push_back(s);', 'For average: double sum=0; for(auto& s : students) sum+=s.grade; cout << sum/students.size();']
+        }
+    ],
+    quiz: [
+        {
+            q: 'What should you always check before reading from or writing to a file stream?',
+            options: [
+                'That the file stream opened successfully with is_open()',
+                'That the file is empty',
+                'That ios::app is set'
+            ],
+            answer: 0
+        },
+        {
+            q: 'By default, what does std::ofstream do when it opens an existing file?',
+            options: [
+                'Appends new content to the end',
+                'Overwrites the file from the beginning',
+                'Throws an error'
+            ],
+            answer: 1
+        },
+        {
+            q: 'How do you read a text file line by line?',
+            options: [
+                'while (std::getline(inFile, line)) { ... }',
+                'for (int i = 0; i < file; i++) { ... }',
+                'inFile.readAll();'
+            ],
+            answer: 0
+        },
+        {
+            q: 'How do you open a file in append mode?',
+            options: [
+                'ofstream out("log.txt", "a");',
+                'Append out("log.txt");',
+                'ofstream out("log.txt", std::ios::app);'
+            ],
+            answer: 2
         }
     ]
 }
