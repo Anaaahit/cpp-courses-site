@@ -932,6 +932,44 @@ export const LESSONS = [
             ],
             hints: ['void deposit(double amount) { balance += amount; }', 'void withdraw(double amount) { if (amount > balance) { cout << "Insufficient funds" << endl; } else { balance -= amount; } }', 'double getBalance() { return balance; }']
         }
+    ],
+    quiz: [
+        {
+            q: 'By default, members of a struct are...',
+            options: [
+                'private',
+                'public — anyone can read or write the members directly',
+                'protected'
+            ],
+            answer: 1
+        },
+        {
+            q: 'What does a constructor do?',
+            options: [
+                'It is called automatically when an object is created, to initialize it',
+                'It destroys the object when no longer needed',
+                'It is only used for reading files'
+            ],
+            answer: 0
+        },
+        {
+            q: 'In a class, what does private: do?',
+            options: [
+                'Makes the members accessible everywhere',
+                'Deletes the members from the class',
+                'Hides the members so only the class\'s own functions can access them'
+            ],
+            answer: 2
+        },
+        {
+            q: 'If you write a parameterized constructor, what happens to the default one?',
+            options: [
+                'Both can always coexist automatically',
+                'The default one disappears — you must write it yourself if you need it',
+                'The parameterized one is ignored'
+            ],
+            answer: 1
+        }
     ]
 },
 
