@@ -474,6 +474,44 @@ export const LESSONS = [
             ],
             hints: ['Check "both 3 AND 5" FIRST, before the individual checks.', 'if (i % 15 == 0) cout << "FizzBuzz";', 'else if (i % 3 == 0) cout << "Fizz";', 'else if (i % 5 == 0) cout << "Buzz";', 'else cout << i;']
         }
+    ],
+    quiz: [
+        {
+            q: 'How many times does a do-while loop body always execute?',
+            options: [
+                'At least once — the condition is checked after the body',
+                'Zero times if the condition starts out false',
+                'Exactly 10 times'
+            ],
+            answer: 0
+        },
+        {
+            q: 'What does continue; do inside a loop?',
+            options: [
+                'Exits the loop entirely',
+                'Restarts the whole program',
+                'Skips the rest of the current iteration and continues with the next one'
+            ],
+            answer: 2
+        },
+        {
+            q: 'In for (int i = 0; i < 5; i++), when does the update i++ run?',
+            options: [
+                'Before the loop starts',
+                'After each iteration, before the condition is checked again',
+                'Only when the condition becomes false'
+            ],
+            answer: 1
+        },
+        {
+            q: 'Which loop is the best fit when you don\'t know how many iterations you need in advance?',
+            options: [
+                'A for loop',
+                'A do-while loop',
+                'A while loop'
+            ],
+            answer: 2
+        }
     ]
 },
 
