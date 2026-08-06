@@ -587,6 +587,44 @@ export const LESSONS = [
             ],
             hints: ['int power(int base, int exp) {', 'int result = 1;', 'for (int i = 0; i < exp; i++) { result *= base; }', 'return result;', 'Note: any number to the 0th power is 1, and the loop handles this (runs 0 times).']
         }
+    ],
+    quiz: [
+        {
+            q: 'In the call int result = add(3, 5); what are 3 and 5 called?',
+            options: [
+                'Returns',
+                'Parameters',
+                'Arguments — the actual values passed into the function'
+            ],
+            answer: 2
+        },
+        {
+            q: 'Where can a variable declared inside a function be used?',
+            options: [
+                'Only inside that function — it is local and destroyed when the function returns',
+                'Anywhere in the program',
+                'Only inside main()'
+            ],
+            answer: 0
+        },
+        {
+            q: 'What does a void return type mean?',
+            options: [
+                'It always returns 0',
+                'It doesn\'t return a value — used for functions that just do something',
+                'It returns a null pointer'
+            ],
+            answer: 1
+        },
+        {
+            q: 'Which is a valid rule about default parameters?',
+            options: [
+                'They go at the end of the parameter list',
+                'They must be the first parameter',
+                'A function can only have one parameter'
+            ],
+            answer: 0
+        }
     ]
 },
 
