@@ -38,6 +38,24 @@ function getSettings() {
 }
 function saveSettings(s) { localStorage.setItem('cpp-course-settings', JSON.stringify(s)); }
 
+var THEMES = ['forest', 'ocean', 'midnight', 'light'];
+
+function getTheme() {
+    var s = getSettings();
+    return THEMES.indexOf(s.theme) !== -1 ? s.theme : 'forest';
+}
+function setTheme(t) {
+    var s = getSettings();
+    s.theme = t;
+    saveSettings(s);
+    applyTheme(t);
+}
+function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    var sel = document.getElementById('theme-select');
+    if (sel) sel.value = t;
+}
+
 function getUnlockedAchievements() { return loadProgress().achievements || {}; }
 function unlockAchievement(id) {
     const d = loadProgress();
@@ -58,6 +76,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 function init() {
+    applyTheme(getTheme());
     renderSidebar();
     setupEvents();
     document.getElementById('streak-count').textContent = getStreak();
@@ -180,27 +199,27 @@ async function importCodeMirror() {
 
 function makeEditor(CM, container, code) {
     var theme = CM.EditorView.theme({
-        '&': { color: '#d1d5d1', backgroundColor: '#080e08' },
-        '.cm-content': { caretColor: '#4ade80', padding: '8px 0' },
-        '.cm-cursor,.cm-dropCursor': { borderLeftColor: '#4ade80', borderLeftWidth: '2px' },
-        '&.cm-focused .cm-selectionBackground,.cm-selectionBackground,.cm-content ::selection': { backgroundColor: '#1a3a1a !important' },
-        '.cm-gutters': { backgroundColor: '#0a120a', color: '#3a5a3a', borderRight: '1px solid #142214' },
-        '.cm-activeLineGutter': { backgroundColor: '#0e180e', color: '#4ade80' },
-        '.cm-activeLine': { backgroundColor: '#0c160c' },
-        '&.cm-focused .cm-matchingBracket,&.cm-focused .cm-nonmatchingBracket': { backgroundColor: '#1a3a1a', outline: '1px solid #22c55e44' }
+        '&': { color: 'var(--text-primary)', backgroundColor: 'var(--bg-dark)' },
+        '.cm-content': { caretColor: 'var(--green-bright)', padding: '8px 0' },
+        '.cm-cursor,.cm-dropCursor': { borderLeftColor: 'var(--green-bright)', borderLeftWidth: '2px' },
+        '&.cm-focused .cm-selectionBackground,.cm-selectionBackground,.cm-content ::selection': { backgroundColor: 'var(--selection) !important' },
+        '.cm-gutters': { backgroundColor: 'var(--bg-input)', color: 'var(--gutter-fg)', borderRight: '1px solid var(--border-subtle)' },
+        '.cm-activeLineGutter': { backgroundColor: 'var(--active-line-gutter-bg)', color: 'var(--green-bright)' },
+        '.cm-activeLine': { backgroundColor: 'var(--active-line-bg)' },
+        '&.cm-focused .cm-matchingBracket,&.cm-focused .cm-nonmatchingBracket': { backgroundColor: 'var(--selection)', outline: '1px solid var(--border-focus)' }
     }, { dark: true });
     var hl = CM.EditorView.style({
-        '&dark .cm-keyword': { color: '#22c55e' },
-        '&dark .cm-string': { color: '#86efac' },
-        '&dark .cm-number': { color: '#fbbf24' },
-        '&dark .cm-comment': { color: '#3a5a3a', fontStyle: 'italic' },
-        '&dark .cm-type': { color: '#4ade80' },
-        '&dark .cm-operator': { color: '#22c55e' },
-        '&dark .cm-variableName': { color: '#d1d5d1' },
-        '&dark .cm-function': { color: '#4ade80' },
-        '&dark .cm-namespace': { color: '#22c55e' },
-        '&dark .cm-atom': { color: '#fbbf24' },
-        '&dark .cm-definition': { color: '#4ade80' }
+        '&dark .cm-keyword': { color: 'var(--syntax-keyword)' },
+        '&dark .cm-string': { color: 'var(--syntax-string)' },
+        '&dark .cm-number': { color: 'var(--syntax-number)' },
+        '&dark .cm-comment': { color: 'var(--syntax-comment)', fontStyle: 'italic' },
+        '&dark .cm-type': { color: 'var(--syntax-type)' },
+        '&dark .cm-operator': { color: 'var(--syntax-operator)' },
+        '&dark .cm-variableName': { color: 'var(--syntax-variable)' },
+        '&dark .cm-function': { color: 'var(--syntax-function)' },
+        '&dark .cm-namespace': { color: 'var(--syntax-namespace)' },
+        '&dark .cm-atom': { color: 'var(--syntax-atom)' },
+        '&dark .cm-definition': { color: 'var(--syntax-definition)' }
     });
     return new CM.EditorView({
         state: CM.EditorState.create({
@@ -424,6 +443,7 @@ function clearTerm() {
 
 function openSettings() {
     var s = getSettings();
+    document.getElementById('theme-select').value = getTheme();
     document.getElementById('jd-client-id').value = s.jdoodleClientId || '';
     document.getElementById('jd-client-secret').value = s.jdoodleClientSecret || '';
     document.getElementById('settings-modal').hidden = false;
@@ -431,6 +451,7 @@ function openSettings() {
 function closeSettings() { document.getElementById('settings-modal').hidden = true; }
 function saveSett() {
     saveSettings({
+        theme: getTheme(),
         jdoodleClientId: document.getElementById('jd-client-id').value.trim(),
         jdoodleClientSecret: document.getElementById('jd-client-secret').value.trim()
     });
@@ -467,6 +488,7 @@ function setupEvents() {
     document.getElementById('settings-btn').addEventListener('click', openSettings);
     document.getElementById('settings-close').addEventListener('click', closeSettings);
     document.getElementById('save-settings-btn').addEventListener('click', saveSett);
+    document.getElementById('theme-select').addEventListener('change', function (e) { setTheme(e.target.value); });
     document.getElementById('reset-btn').addEventListener('click', function () {
         showConfirm('Reset All Progress?', 'This will delete all completed tasks, achievements, and streaks.', function () {
             localStorage.removeItem('cpp-course-progress');
